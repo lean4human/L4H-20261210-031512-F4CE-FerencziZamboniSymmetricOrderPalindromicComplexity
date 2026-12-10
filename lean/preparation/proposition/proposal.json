@@ -1,0 +1,124 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $k\\ge 1$ and let $L$ be a language on an alphabet $A$ of $k$ letters, each of which occurs in $L$.",
+      "id": "alphabet",
+      "lean_fragment": "∀ (k : ℕ) (K : Set (List (Fin k))) (sigma : Equiv.Perm (Fin k)),\n    0 < k →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The language $L\\subseteq A^*$ contains the empty word, is closed under taking contiguous factors, and is extendable on both sides.",
+      "id": "factorial",
+      "lean_fragment": "def FZPalComplexity.IsFactorial {k : ℕ} (K : Set (List (Fin k))) : Prop :=\n  ∀ w ∈ K, ∀ u, List.IsInfix u w → u ∈ K",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $w\\in L$ there exist letters $a,b\\in A$ with $aw,wb\\in L$.",
+      "id": "two-sided-extendability",
+      "lean_fragment": "def FZPalComplexity.IsExtendable {k : ℕ} (K : Set (List (Fin k))) : Prop :=\n  ∀ w ∈ K, (∃ a, a :: w ∈ K) ∧ (∃ b, w ++ [b] ∈ K)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The departure order $<_D$ and arrival order $<_A$ are strict total orders on $A$. They are symmetric when $a<_A c$ if and only if $c<_D a$.",
+      "id": "symmetric-orders",
+      "lean_fragment": "def FZPalComplexity.SymOrderCondition {k : ℕ} (K : Set (List (Fin k))) (sigma : Equiv.Perm (Fin k)) : Prop :=",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The order condition requires that for any $axb,cxd\\in L$ with $a\\ne c$ and $b\\ne d$, one has $a<_A c$ if and only if $b<_D d$. The middle word $x$ may be empty.",
+      "id": "order-condition",
+      "lean_fragment": "∀ a b c d x, a :: (x ++ [b]) ∈ K → c :: (x ++ [d]) ∈ K → a ≠ c → b ≠ d →\n    (sigma c < sigma a ↔ sigma b < sigma d)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A bispecial word has at least two distinct one-letter left extensions and at least two distinct one-letter right extensions in $L$.",
+      "id": "bispecial-word",
+      "lean_fragment": "def FZPalComplexity.IsBispecial {k : ℕ} (K : Set (List (Fin k))) (w : List (Fin k)) : Prop :=\n  (∃ a1 a2, a1 ≠ a2 ∧ a1 :: w ∈ K ∧ a2 :: w ∈ K) ∧\n  (∃ b1 b2, b1 ≠ b2 ∧ w ++ [b1] ∈ K ∧ w ++ [b2] ∈ K)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A connection consists of a bispecial word $w$, consecutive letters $a<_A a'$ in the arrival order, and consecutive letters $b<_D b'$ in the departure order, such that $awb,a'wb'\\in L$ while $awb',a'wb\\notin L$. The language has no connection if no such configuration exists.",
+      "id": "absence-of-connections",
+      "lean_fragment": "def FZPalComplexity.NoConnection {k : ℕ} (K : Set (List (Fin k))) (sigma : Equiv.Perm (Fin k)) : Prop :=\n  ∀ w, FZPalComplexity.IsBispecial K w → ∀ a ap b bp,\n    (sigma ap < sigma a ∧ ∀ z, ¬ (sigma ap < sigma z ∧ sigma z < sigma a)) →\n    (sigma b < sigma bp ∧ ∀ z, ¬ (sigma b < sigma z ∧ sigma z < sigma bp)) →\n    a :: (w ++ [b]) ∈ K → ap :: (w ++ [bp]) ∈ K →\n    a :: (w ++ [bp]) ∉ K → ap :: (w ++ [b]) ∉ K → False",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $\\mathrm{PC}_L(n)$ for the number of distinct words in $L$ of length $n$ that equal their reversals.",
+      "id": "palindromic-complexity",
+      "lean_fragment": "noncomputable def FZPalComplexity.palComplexity {k : ℕ} (K : Set (List (Fin k))) (n : ℕ) : ℕ :=\n  Set.ncard {w | w ∈ K ∧ w.length = n ∧ w.reverse = w}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every such $L$ and every symmetric pair of orders for which $L$ satisfies the order condition and has no connection, does\n$$\n\\mathrm{PC}_L(n)=\n\\begin{cases}\n1 & \\text{if } n \\text{ is even},\\\\\nk & \\text{if } n \\text{ is odd}\n\\end{cases}\n\\qquad\\text{for every } n\\ge 0\n$$\nhold?",
+      "id": "universal-parity-equality",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (k : ℕ) (K : Set (List (Fin k))) (sigma : Equiv.Perm (Fin k)),\n    0 < k →\n    FZPalComplexity.IsFactorial K → FZPalComplexity.IsExtendable K →\n    FZPalComplexity.UsesAllLetters K → FZPalComplexity.SymOrderCondition K sigma →\n    FZPalComplexity.NoConnection K sigma →\n    ∀ n : ℕ, FZPalComplexity.palComplexity K n = if Even n then 1 else k",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7cca2a1c4c505a02662eee17b2a209d7d1ea6976",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target expresses the full parity equality for finite alphabet languages over Fin k, with all original conditions and every natural length. The companion disproof specializes the same target at the pinned witness and length three.",
+      "credit": "Sébastien Ferenczi and Luca Q. Zamboni pose Conjecture 1 in §4, p. 14 of arXiv:2507.17370v2. Their Proposition 14 proves the bounds and equality with additional hypotheses. TrureTuring’s pinned four-letter refutation supplies the later disproof.",
+      "motivation": "Proposition 14 gives upper bounds of one palindrome at even lengths and k at odd lengths. Conjecture 1 asks whether symmetric orders and absence of connections suffice to attain both bounds in a two-sided extendable factorial language.",
+      "statement": "Let $k\\ge 1$ and let $L$ be a language on an alphabet $A$ of $k$ letters, each of which occurs in $L$. Write $\\mathrm{PC}_L(n)$ for the number of distinct words in $L$ of length $n$ that equal their reversals.\n\nProve or disprove Ferenczi and Zamboni's Conjecture 1. For every such $L$ and every symmetric pair of orders for which $L$ satisfies the order condition and has no connection, does\n$$\n\\mathrm{PC}_L(n)=\n\\begin{cases}\n1 & \\text{if } n \\text{ is even},\\\\\nk & \\text{if } n \\text{ is odd}\n\\end{cases}\n\\qquad\\text{for every } n\\ge 0\n$$\nhold?",
+      "title": "Ferenczi–Zamboni Conjecture 1 on palindromic complexity with symmetric orders and no connections"
+    },
+    "zh": {
+      "contribution": "Lean 以 Fin k 编码有限字母表，用出发序排列和它的逆序表示对称序，保留语言假设和全体自然数长度的奇偶等式。配套否证把冻结目标实例化于固定四字母见证和长度 3。",
+      "credit": "Sébastien Ferenczi 与 Luca Q. Zamboni 在 arXiv:2507.17370v2 第 4 节第 14 页提出猜想 1，两人在命题 14 中证明上界以及附加假设下的等式。后续否证来自 TrureTuring 固定提交的四字母实例。",
+      "motivation": "命题 14 给出回文复杂度在偶数长度至多为 1、在奇数长度至多为字母数的上界。猜想 1 问在可双侧延拓的因子封闭语言中，对称序条件和无连接是否足以使两个上界均取等。",
+      "statement": "设 $k\\ge 1$，$L$ 是恰有 $k$ 个字母的字母表 $A$ 上的语言，每个字母均在 $L$ 中出现。记 $\\mathrm{PC}_L(n)$ 为 $L$ 中长度为 $n$ 且与自身逆序相同的不同词的个数。\n\n证明或否证 Ferenczi 与 Zamboni 的猜想 1。对每个这样的 $L$，以及每一对使 $L$ 满足序条件且无连接的对称序，是否都有\n$$\n\\mathrm{PC}_L(n)=\n\\begin{cases}\n1 & \\text{若 } n \\text{ 为偶数},\\\\\nk & \\text{若 } n \\text{ 为奇数}\n\\end{cases}\n\\qquad\\text{对所有 } n\\ge 0?\n$$",
+      "title": "Ferenczi–Zamboni 猜想 1：无连接的对称序语言的回文复杂度"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-031512-F4CE-FerencziZamboniSymmetricOrderPalindromicComplexity",
+  "review_scope": {
+    "boundary_cases": "The empty word belongs by factoriality and membership of any singleton. The order condition includes an empty middle word, and the connection check includes the empty bispecial when k is at least two. Lengths zero and one give counts one and k.",
+    "correspondence": {
+      "conclusion": "For all natural n, the distinct palindrome count is one when Even n and k otherwise. The target is the affirmative equality under the stated hypotheses.",
+      "correspondence": "The quoted manuscript clauses and Lean fragments match the frozen bytes. Reversal of the departure ranking gives the arrival comparison in the order and connection checks, and all singleton words with factoriality recover the empty word.",
+      "definitions": "The frozen target uses list infixes, cons and append for words, a rank permutation for symmetric orders, adjacent letters in both orders, and finite fixed-length cardinality for palindromes.",
+      "hypotheses": "Positive alphabet size, all singleton words, factoriality and two-sided extendability express the source language domain. The two order predicates express symmetry, the order condition and absence of connections.",
+      "reviewer": "site-review-Mj0Z2AXblUnE1sP9DsEDI-j1alG-HYpvHa9tW71JiRQ",
+      "scope": "Conjecture 1 requests universal equality for the full language domain. Proposition 14 supplies the upper bounds and proves equality with extra generation and reversal hypotheses. Section 5 concerns separate finite-word questions.",
+      "source_statement": "The complete claim is arXiv:2507.17370v2, §4, Conjecture 1, p. 14, read with the language convention in §1 and Definitions 3, 6 and 7."
+    },
+    "dependencies": "The frozen file imports Mathlib.Data.Set.Card and Mathlib.Tactic.FinCases and states the proposition through its own definitions. The separate Solution.lean cites the TrureTuring instance at commit 60e05b8f00446405fcf3d4251896a4c004852ef7.",
+    "domains": "Alphabet sizes are positive natural numbers, words are finite lists on Fin k, languages are sets of such lists and lengths range over all natural numbers.",
+    "nonvacuity": "The pinned Fin 4 path language satisfies all the hypotheses at identity ranks. Its length-three palindrome count is three, whereas the equality predicts four.",
+    "preparer": "site-publication-7cca2a1c4c505a02662eee17b2a209d7d1ea6976",
+    "reviewer": "site-review-Mj0Z2AXblUnE1sP9DsEDI-j1alG-HYpvHa9tW71JiRQ",
+    "source_sha256": "dfa91228d6ca2af4ec881db5f3c0ef8fc7bce95430f487db7e576ca4ad7bc5df",
+    "target_digest": "f307102f9010530e0c74c07352e48b89ef671f93849a8e43c8f85dd147392685"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Sébastien Ferenczi",
+      "Luca Q. Zamboni"
+    ],
+    "locator": "arXiv:2507.17370v2, §4, Conjecture 1, printed p. 14 (PDF p. 14).",
+    "path": "README.md",
+    "prior_credit": "Ferenczi and Zamboni pose the equality in Conjecture 1. Their Proposition 14 proves the upper bounds and obtains equality when the language is also generated by one infinite or bi-infinite word and closed under reversal. The fixed TrureTuring formalization disproves the conjecture with four letters and three palindromes of length three.",
+    "revision": "7cca2a1c4c505a02662eee17b2a209d7d1ea6976",
+    "sha256": "dfa91228d6ca2af4ec881db5f3c0ef8fc7bce95430f487db7e576ca4ad7bc5df"
+  },
+  "source_digest": "dfa91228d6ca2af4ec881db5f3c0ef8fc7bce95430f487db7e576ca4ad7bc5df",
+  "sources": {
+    "README.md": {
+      "sha256": "dfa91228d6ca2af4ec881db5f3c0ef8fc7bce95430f487db7e576ca4ad7bc5df"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Set.Card\nimport Mathlib.Tactic.FinCases\n\n/-!\nFerenczi–Zamboni, arXiv:2507.17370v2, §4, Conjecture 1, p. 14.\nThe departure order is given by the ranks sigma, and the arrival order\nreverses it. A positive alphabet size, all singletons, and closure under\nfactors give membership of the empty word as in §1.\n-/\n\ndef FZPalComplexity.IsFactorial {k : ℕ} (K : Set (List (Fin k))) : Prop :=\n  ∀ w ∈ K, ∀ u, List.IsInfix u w → u ∈ K\n\ndef FZPalComplexity.IsExtendable {k : ℕ} (K : Set (List (Fin k))) : Prop :=\n  ∀ w ∈ K, (∃ a, a :: w ∈ K) ∧ (∃ b, w ++ [b] ∈ K)\n\ndef FZPalComplexity.UsesAllLetters {k : ℕ} (K : Set (List (Fin k))) : Prop := ∀ a, [a] ∈ K\n\ndef FZPalComplexity.SymOrderCondition {k : ℕ} (K : Set (List (Fin k))) (sigma : Equiv.Perm (Fin k)) : Prop :=\n  ∀ a b c d x, a :: (x ++ [b]) ∈ K → c :: (x ++ [d]) ∈ K → a ≠ c → b ≠ d →\n    (sigma c < sigma a ↔ sigma b < sigma d)\n\ndef FZPalComplexity.IsBispecial {k : ℕ} (K : Set (List (Fin k))) (w : List (Fin k)) : Prop :=\n  (∃ a1 a2, a1 ≠ a2 ∧ a1 :: w ∈ K ∧ a2 :: w ∈ K) ∧\n  (∃ b1 b2, b1 ≠ b2 ∧ w ++ [b1] ∈ K ∧ w ++ [b2] ∈ K)\n\ndef FZPalComplexity.NoConnection {k : ℕ} (K : Set (List (Fin k))) (sigma : Equiv.Perm (Fin k)) : Prop :=\n  ∀ w, FZPalComplexity.IsBispecial K w → ∀ a ap b bp,\n    (sigma ap < sigma a ∧ ∀ z, ¬ (sigma ap < sigma z ∧ sigma z < sigma a)) →\n    (sigma b < sigma bp ∧ ∀ z, ¬ (sigma b < sigma z ∧ sigma z < sigma bp)) →\n    a :: (w ++ [b]) ∈ K → ap :: (w ++ [bp]) ∈ K →\n    a :: (w ++ [bp]) ∉ K → ap :: (w ++ [b]) ∉ K → False\n\nnoncomputable def FZPalComplexity.palComplexity {k : ℕ} (K : Set (List (Fin k))) (n : ℕ) : ℕ :=\n  Set.ncard {w | w ∈ K ∧ w.length = n ∧ w.reverse = w}\n\ndef wishpool_target_prop : Prop :=\n  ∀ (k : ℕ) (K : Set (List (Fin k))) (sigma : Equiv.Perm (Fin k)),\n    0 < k →\n    FZPalComplexity.IsFactorial K → FZPalComplexity.IsExtendable K →\n    FZPalComplexity.UsesAllLetters K → FZPalComplexity.SymOrderCondition K sigma →\n    FZPalComplexity.NoConnection K sigma →\n    ∀ n : ℕ, FZPalComplexity.palComplexity K n = if Even n then 1 else k\n",
+    "state": "preparing",
+    "target_digest": "f307102f9010530e0c74c07352e48b89ef671f93849a8e43c8f85dd147392685"
+  },
+  "target_id": "proposition"
+}
