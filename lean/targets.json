@@ -24,6 +24,30 @@
           "value": "该猜想考察满足对称序条件的语言能否仅凭无连接这一附加条件，在偶数与奇数长度都达到回文复杂度上界。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty word belongs by factoriality and membership of any singleton. The order condition includes an empty middle word, and the connection check includes the empty bispecial when k is at least two. Lengths zero and one give counts one and k.",
+        "correspondence": {
+          "conclusion": "For all natural n, the distinct palindrome count is one when Even n and k otherwise. The target is the affirmative equality under the stated hypotheses.",
+          "correspondence": "The quoted manuscript clauses and Lean fragments match the frozen bytes. Reversal of the departure ranking gives the arrival comparison in the order and connection checks, and all singleton words with factoriality recover the empty word.",
+          "definitions": "The frozen target uses list infixes, cons and append for words, a rank permutation for symmetric orders, adjacent letters in both orders, and finite fixed-length cardinality for palindromes.",
+          "hypotheses": "Positive alphabet size, all singleton words, factoriality and two-sided extendability express the source language domain. The two order predicates express symmetry, the order condition and absence of connections.",
+          "reviewer": "site-review-Mj0Z2AXblUnE1sP9DsEDI-j1alG-HYpvHa9tW71JiRQ",
+          "scope": "Conjecture 1 requests universal equality for the full language domain. Proposition 14 supplies the upper bounds and proves equality with extra generation and reversal hypotheses. Section 5 concerns separate finite-word questions.",
+          "source_statement": "The complete claim is arXiv:2507.17370v2, §4, Conjecture 1, p. 14, read with the language convention in §1 and Definitions 3, 6 and 7."
+        },
+        "dependencies": "The frozen file imports Mathlib.Data.Set.Card and Mathlib.Tactic.FinCases and states the proposition through its own definitions. The separate Solution.lean cites the TrureTuring instance at commit 60e05b8f00446405fcf3d4251896a4c004852ef7.",
+        "domains": "Alphabet sizes are positive natural numbers, words are finite lists on Fin k, languages are sets of such lists and lengths range over all natural numbers.",
+        "evidence": {
+          "audit_sha256": "f925c3d64864715c87c078fb2d4f6f7fe796462b5a751b6564bb59e41bdc2c45",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e37376302c306f5cbe7290f5c560d856d5693f53a5dabdcd44440fa1c03749c9"
+        },
+        "nonvacuity": "The pinned Fin 4 path language satisfies all the hypotheses at identity ranks. Its length-three palindrome count is three, whereas the equality predicts four.",
+        "preparer": "site-publication-7cca2a1c4c505a02662eee17b2a209d7d1ea6976",
+        "reviewer": "site-review-Mj0Z2AXblUnE1sP9DsEDI-j1alG-HYpvHa9tW71JiRQ",
+        "source_sha256": "dfa91228d6ca2af4ec881db5f3c0ef8fc7bce95430f487db7e576ca4ad7bc5df",
+        "target_digest": "f307102f9010530e0c74c07352e48b89ef671f93849a8e43c8f85dd147392685"
+      },
       "source": {
         "authors": [
           "Sébastien Ferenczi",
@@ -35,7 +59,7 @@
         "revision": "7cca2a1c4c505a02662eee17b2a209d7d1ea6976",
         "sha256": "dfa91228d6ca2af4ec881db5f3c0ef8fc7bce95430f487db7e576ca4ad7bc5df"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f307102f9010530e0c74c07352e48b89ef671f93849a8e43c8f85dd147392685"
     }
   }
