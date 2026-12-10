@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The paper requires ε and a one-letter extension of ε. This forces a nonempty alphabet, including the case k = 1.",
+      "clause": "alphabet",
+      "conclusion": "The parity assertion concerns the full alphabet of K, so its odd value is k regardless of whether individual symbols recur.",
+      "definitions": "Fin k represents exactly k symbols. UsesAllLetters demands membership of every singleton. A symbol occurring as a factor yields its singleton by factoriality.",
+      "dependencies": "The equivalence of letter occurrence and singleton membership uses IsFactorial and the fact that a letter is a contiguous factor.",
+      "hypotheses": "The clause contributes 0 < k and UsesAllLetters K. The other structural hypotheses are imposed on the same K.",
+      "nonvacuity": "The pinned language over Fin 4 contains every singleton and meets 0 < 4, so the domain of admissible alphabets is inhabited.",
+      "quantifiers": "The target quantifies over every positive natural k, every set of words over Fin k and every departure ranking on Fin k.",
+      "scope_and_credit": "The alphabet size and use of all symbols come from §1 and §4 Conjecture 1. Fin k is a representation obtained by relabeling.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Since k is positive, choose any a : Fin k. The singleton [a] belongs to K and [] is its infix, so [] belongs to K.",
+      "clause": "factorial",
+      "conclusion": "The Lean factor-closure obligation recovers the paper’s factorial language, including the empty word in the language.",
+      "definitions": "The prefix and suffix closure in §1 yield every contiguous factor by deleting letters at either side. List.IsInfix encodes this relation.",
+      "dependencies": "Empty-word membership follows using IsFactorial and UsesAllLetters with 0 < k. The empty list has length zero.",
+      "hypotheses": "The target assumes IsFactorial K together with positive k, membership of all singletons, and two-sided extendability.",
+      "nonvacuity": "The pinned language of finite paths has the certified infix closure factorial and includes the listed singleton words.",
+      "quantifiers": "For every member w and every list u that occurs contiguously in w, the hypothesis requires u to be a member.",
+      "scope_and_credit": "The factorial convention is Ferenczi and Zamboni’s in §1, p. 4. The Lean predicate expresses it on sets of lists.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Extendability applies to the empty word as well. At that word each required extension is a singleton.",
+      "clause": "two-sided-extendability",
+      "conclusion": "The two conjuncts assert membership of aw and wb for all w in K, exactly the extension obligations in the source.",
+      "definitions": "Left concatenation aw is list cons and right concatenation wb is concatenation with [b]. Each extension has length |w| + 1.",
+      "dependencies": "The extension predicate uses word membership and list concatenation. The zero-length case uses the recovered [] ∈ K.",
+      "hypotheses": "The source’s default extendability convention applies to Conjecture 1. The two witnesses are independent.",
+      "nonvacuity": "The pinned path-language theorem extendable supplies both witnesses for every word of its four-letter language.",
+      "quantifiers": "For each w in the language there is a left witness a and a right witness b, both drawn from the same finite alphabet.",
+      "scope_and_credit": "The two-sided convention is stated in §1, p. 4. Generation by a single infinite word is a separate hypothesis of Proposition 14.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = 1 the unique strict total order reverses to itself. Equal letters are incomparable in either strict order.",
+      "clause": "symmetric-orders",
+      "conclusion": "The rank representation covers all symmetric pairs and fixes the same pair for the order-condition and connection predicates.",
+      "definitions": "A permutation provides distinct finite ranks, so a <_D c means sigma a < sigma c and a <_A c means sigma c < sigma a.",
+      "dependencies": "The rank equivalences use a bijection and the strict total order on Fin k. The same sigma is passed to both predicates.",
+      "hypotheses": "The manuscript requires symmetry of strict total orders. Every strict total order on k letters has a rank bijection with Fin k.",
+      "nonvacuity": "The identity permutation in the fixed witness gives numerical departure ranks and the reverse numerical arrival order.",
+      "quantifiers": "Every departure ranking is quantified by sigma and every arrival ranking is fixed by reversing that departure order.",
+      "scope_and_credit": "Definition 3 and the following paragraph on p. 5 name the two orders and give the reverse-order convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The middle list x ranges over all finite lists, including [], so two-letter extensions enter the check.",
+      "clause": "order-condition",
+      "conclusion": "The biconditional compares a <_A c with b <_D d. Its Lean left comparison reverses the departure ranks.",
+      "definitions": "The bilateral extensions use a single letter at each side. The first comparison ranks c before a in departure order.",
+      "dependencies": "The comparison uses the same Fin k permutation as the symmetric ordering and word membership in the same K.",
+      "hypotheses": "Both extensions belong to K and the left and right letters differ on their respective sides, as in Definition 6.",
+      "nonvacuity": "The upstream symOrder theorem certifies the condition for the four-letter path language with identity ranks.",
+      "quantifiers": "The predicate universally quantifies both left letters, both right letters and the common middle list x.",
+      "scope_and_credit": "Definition 6, p. 6, supplies the pairwise criterion. The reversed rank on the left instantiates its symmetric case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty word is bispecial when there are at least two singleton words. A one-letter alphabet has no bispecial word.",
+      "clause": "bispecial-word",
+      "conclusion": "A list is bispecial exactly when both of the source’s one-letter extension tests hold in the ambient language.",
+      "definitions": "The conjunction formalizes left special and right special. The left and right pairs are drawn from the same alphabet.",
+      "dependencies": "The inference w ∈ K uses IsFactorial. IsBispecial is the domain predicate for the quantified connection test.",
+      "hypotheses": "Membership of w itself follows in a factorial language from any one of the four extensions containing w.",
+      "nonvacuity": "The fixed four-letter witness has [] as its only bispecial word, as certified by the upstream instance and singleton memberships.",
+      "quantifiers": "For each candidate w, both sides require independent existential pairs of distinct extension letters.",
+      "scope_and_credit": "The definition and empty-word case are in §1, p. 4. The upstream bispecial lemma concerns the counterexample language.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The adjacency tests cover the whole alphabet. They can apply at the empty bispecial and are impossible at k = 1.",
+      "clause": "absence-of-connections",
+      "conclusion": "A connection configuration would imply False. This is the universal negation of the configuration in Definition 7.",
+      "definitions": "Consecutiveness means a strict comparison with no symbol in between. Arrival reverses the order of a and ap in departure ranks.",
+      "dependencies": "The clause uses IsBispecial for w and the same sigma as the order condition for adjacency on both sides.",
+      "hypotheses": "The two diagonal words awb and a′wb′ belong to K, and both crossed words awb′ and a′wb are absent.",
+      "nonvacuity": "The upstream noConnection theorem verifies that the four-letter witness has no such configuration, including at [].",
+      "quantifiers": "Every bispecial w and every four-letter configuration a, ap, b, bp are checked. The intervening z ranges over all letters.",
+      "scope_and_credit": "Definition 7, p. 6, supplies the combinatorial condition. Conjecture 1 uses this notion for a language.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0 the empty list is the sole candidate. At n = 1 each singleton is its own reverse and belongs to K.",
+      "clause": "palindromic-complexity",
+      "conclusion": "The three filters in the set expression give exactly the palindromes in K of length n from §4.",
+      "definitions": "List.reverse gives the reversal of a list. Set.ncard counts elements of the set once, so the count is of distinct words.",
+      "dependencies": "The cardinality uses Mathlib Data.Set.Card and the list length and reversal operations. Fixed-length finiteness justifies ncard.",
+      "hypotheses": "Finiteness follows from the finite alphabet at fixed length, where there are at most k raised to n possible lists.",
+      "nonvacuity": "The pinned witness is a language of finite lists, and its pal3 theorem computes the distinct count at n = 3.",
+      "quantifiers": "At each natural n the set ranges over words w in the given language of precisely that length.",
+      "scope_and_credit": "The reversal definition appears on p. 4 and palindromic complexity is defined just before Proposition 14 on p. 13.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Quantification includes n = 0 and n = 1. The required counts there follow from [] ∈ K and UsesAllLetters K.",
+      "clause": "universal-parity-equality",
+      "conclusion": "The target asks for equality to one at even lengths and k at odd lengths. A counterexample gives its logical negation.",
+      "definitions": "Even n controls the parity branch. For a natural number failure of Even n is equivalent to oddness.",
+      "dependencies": "The conclusion uses the explicitly defined palComplexity and the same k. The cited Lean disproof reuses the witness certified upstream.",
+      "hypotheses": "All five language and order predicates and positive alphabet size precede the conclusion. Conjecture 1 does not require recurrence, reversal closure or generation by a single word.",
+      "nonvacuity": "The admissible pinned four-letter path language has exactly three length-three palindromes, and length three would require four.",
+      "quantifiers": "The assertion is universal over positive k, a language and symmetric orders as described, and all natural lengths n.",
+      "scope_and_credit": "Conjecture 1 on p. 14 is Ferenczi and Zamboni’s equality claim. Proposition 14 gives bounds and a stronger-hypothesis equality, and the pinned TrureTuring declaration supplies the later refutation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e37376302c306f5cbe7290f5c560d856d5693f53a5dabdcd44440fa1c03749c9",
+  "repository": "lean4human/L4H-20261210-031512-F4CE-FerencziZamboniSymmetricOrderPalindromicComplexity",
+  "reviewer_operation": "site-review-Mj0Z2AXblUnE1sP9DsEDI-j1alG-HYpvHa9tW71JiRQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Section 4 Conjecture 1 on p. 14 states a single universal equality with both parity branches. Its language convention, reversal and bispecial definitions are on p. 4, its symmetric orders on p. 5, its order and connection conditions on p. 6, and its palindrome count definition on p. 13. The nine frozen manuscript and target anchors cover the positive alphabet of occurring letters, factorial and two-sided extension conditions, the two ordered comparisons and adjacency directions, the bispecial domain, absence of the complete connection pattern, the fixed-length palindrome count, and the equality at every natural length. The empty word follows from a singleton and factor closure. The extra hypotheses of Proposition 14 belong to its separate equality result.",
+  "source_digest": "dfa91228d6ca2af4ec881db5f3c0ef8fc7bce95430f487db7e576ca4ad7bc5df",
+  "target_id": "proposition"
+}
